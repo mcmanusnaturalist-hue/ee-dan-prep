@@ -250,6 +250,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     button, .btn-label {
@@ -275,11 +276,13 @@
     button.primary { background: var(--gold); }
     button.danger { background: #ffe4e6; color: #881337; }
     button.small { padding: 4px 8px; font-size: 0.78rem; box-shadow: 2px 2px 0 var(--ink); }
+    button.active-filter { background: var(--blue); color: #fff; }
 
     h2 {
       margin: 0 0 10px;
       font-size: 1.08rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -295,6 +298,19 @@
       font-weight: 800;
     }
 
+    .exec-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f4f6fb;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
     .checklist {
       display: grid;
       gap: 8px;
@@ -303,10 +319,10 @@
     .item {
       border: 2px solid var(--ink);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       background: #fff;
       display: grid;
-      gap: 6px;
+      gap: 8px;
     }
 
     .item.done {
@@ -316,6 +332,7 @@
 
     .item-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
@@ -326,6 +343,7 @@
       align-items: flex-start;
       gap: 9px;
       flex: 1;
+      min-width: 220px;
     }
 
     .item-main input[type="checkbox"] {
@@ -336,7 +354,7 @@
       cursor: pointer;
     }
 
-    .item-title { font-weight: 700; }
+    .item-title { font-weight: 800; }
     .item-meta { font-size: 0.78rem; color: var(--muted); }
 
     .log-grid {
@@ -420,12 +438,11 @@
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 4px;
-      margin-top: 6px;
     }
 
     .box-btn {
-      padding: 5px 0;
-      font-size: 0.72rem;
+      padding: 6px 0;
+      font-size: 0.74rem;
       box-shadow: 1.5px 1.5px 0 var(--ink);
     }
 
@@ -437,9 +454,9 @@
     details {
       border: 2px solid var(--ink);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       background: #fff;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     summary {
@@ -557,20 +574,33 @@
     </section>
 
     <section class="card">
-      <h2>Physical Requirements <span class="section-tag" id="physicalTag">0%</span></h2>
+      <h2>
+        <span>Physical Requirements <span class="section-tag" id="formsSummaryTag">Forms 0 / 6</span></span>
+        <span class="section-tag" id="physicalTag">0%</span>
+      </h2>
 
-      <h3 style="margin:10px 0 6px;font-size:0.95rem;">One-Step Sparring (15 Boxes, 2× Each)</h3>
-      <div class="checklist" id="oneStepList"></div>
+      <div class="exec-toolbar">
+        <div class="btn-row" role="group" aria-label="Filter physical rows">
+          <button class="small active-filter" data-filter="all">All</button>
+          <button class="small" data-filter="open">Open</button>
+          <button class="small" data-filter="done">Completed</button>
+        </div>
+        <span class="muted" id="execReadinessLabel">Ready to log</span>
+      </div>
 
-      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Traditional Forms</h3>
-      <div class="checklist" id="formsList"></div>
+      <h3 style="margin:10px 0 6px;font-size:0.95rem;">Traditional Forms (Check-Off + 10 Boxes Each)</h3>
+      <div class="checklist" id="formsBoxesList"></div>
 
-      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Basic Kicking (10 Boxes × 50 per leg)</h3>
+      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Basic Kicking (1,000 Min Reps • 10 Boxes × 50 per leg)</h3>
       <div class="checklist" id="kicksList"></div>
 
-      <details>
+      <h3 style="margin:14px 0 6px;font-size:0.95rem;">One-Step Sparring (15 Boxes, 2× Each)</h3>
+      <div class="checklist" id="oneStepList"></div>
+
+      <details id="extrasDetails">
         <summary>Extras &amp; Optional (Jump-Kicking Check &amp; 3rd Dan Bonus Ro Hai)</summary>
-        <div class="checklist" id="extrasList" style="margin-top:8px;"></div>
+        <div class="checklist" id="extrasBonusList" style="margin-top:10px;"></div>
+        <div class="checklist" id="extrasCheckList" style="margin-top:8px;"></div>
       </details>
     </section>
   </div>
@@ -595,11 +625,12 @@
       }
       window.addEventListener("error", e => showError(e.message + (e.lineno ? " (line " + e.lineno + ")" : "")));
 
-      const STORAGE_KEY = "ltsd_ee_dan_prep_v2";
+      const STORAGE_KEY = "ltsd_ee_dan_prep_v5";
       const START_ISO = "2026-12-18T14:56:00-05:00";
       const TARGET_ISO = "2027-04-30T09:00:00-04:00";
 
-      const EMBLEM_SVG_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+      const EMBLEM_PRIMARY_URI = "./images/ltsd-emblem.png";
+      const EMBLEM_FALLBACK_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
         '<circle cx="100" cy="100" r="95" fill="#183b8c" stroke="#c81d25" stroke-width="10"/>' +
         '<circle cx="100" cy="100" r="64" fill="#fff" stroke="#c81d25" stroke-width="6"/>' +
@@ -609,242 +640,377 @@
         '</svg>'
       );
 
-      const MILESTONES = [
-        { id: "m_pre1", title: "Pretest 1", date: "Dec 11, 2026" },
-        { id: "m_redo", title: "Redo Session", date: "Jan 6, 2027 (6:30 PM)" },
-        { id: "m_pre2", title: "Pretest 2", date: "Jan 29, 2027" },
-        { id: "m_fee", title: "$250 Testing Fee Due", date: "Feb 27, 2027" },
-        { id: "m_rec", title: "Letter of Recommendation Due", date: "Feb 27, 2027" },
-        { id: "m_essay", title: "2,000-Word Double-Spaced Essay Due", date: "Mar 29, 2027" },
-        { id: "m_pre3", title: "Pretest 3", date: "Apr 2, 2027" },
-        { id: "m_sendoff", title: "Send-Off", date: "Apr 29, 2027" },
-        { id: "m_test", title: "Ee Dan Testing", date: "Apr 30 – May 1, 2027" },
-        { id: "m_init", title: "Black Belt Initiation Ceremony", date: "May 5, 2027 (6:45 PM)" }
-      ];
+      const CATALOG = {
+        milestones: [
+          { id: "m_pre1", title: "Pretest 1", date: "Dec 11, 2026" },
+          { id: "m_redo", title: "Redo Session", date: "Jan 6, 2027 (6:30 PM)" },
+          { id: "m_pre2", title: "Pretest 2", date: "Jan 29, 2027" },
+          { id: "m_fee", title: "$250 Testing Fee Due", date: "Feb 27, 2027" },
+          { id: "m_rec", title: "Letter of Recommendation Due", date: "Feb 27, 2027" },
+          { id: "m_essay", title: "2,000-Word Double-Spaced Essay Due", date: "Mar 29, 2027" },
+          { id: "m_pre3", title: "Pretest 3", date: "Apr 2, 2027" },
+          { id: "m_sendoff", title: "Send-Off", date: "Apr 29, 2027" },
+          { id: "m_test", title: "Ee Dan Testing", date: "Apr 30 – May 1, 2027" },
+          { id: "m_init", title: "Black Belt Initiation Ceremony", date: "May 5, 2027 (6:45 PM)" }
+        ],
+        attendance: [
+          { id: "prep", label: "Monday Black Belt Prep", target: 12 },
+          { id: "curr", label: "Wednesday Curriculum", target: 3 },
+          { id: "spar", label: "Sparring Classes", target: 10 },
+          { id: "swat", label: "SWAT Classes", target: 15 }
+        ],
+        written: [
+          { id: "w_book1", title: "Personal Development Book #1", meta: "Confirm report scope (1 page total vs. per book)" },
+          { id: "w_book2", title: "Personal Development Book #2", meta: "Confirm report scope (1 page total vs. per book)" },
+          { id: "w_report", title: "1-Page Book Report", meta: "Due before testing / confirm with Master Krantz" },
+          { id: "w_thanks", title: "2 Thank-You Letters", meta: "Write to two people" }
+        ],
+        forms: [
+          { id: "f_basic", title: "Basic 1–3", meta: "All Candidates 3×", repsPerBox: 3, required: true },
+          { id: "f_pyung", title: "Pyung Ahn 1–5", meta: "All Candidates 3×", repsPerBox: 3, required: true },
+          { id: "f_bassai", title: "Bassai Dai", meta: "All Candidates 4×", repsPerBox: 4, required: true },
+          { id: "f_chilsung", title: "Chil Sung", meta: "To Appropriate Rank 3×", repsPerBox: 3, required: true },
+          { id: "f_naihanji", title: "Nai Han Ji", meta: "To Appropriate Rank 4× each", repsPerBox: 4, required: true },
+          { id: "f_jindo", title: "Jin Do", meta: "2nd Dan Candidates 4×", repsPerBox: 4, required: true }
+        ],
+        bonusForms: [
+          { id: "f_rohai", title: "Ro Hai", meta: "3rd Dan Candidates 4× (optional / bonus)", repsPerBox: 4, required: false }
+        ],
+        kicks: [
+          { id: "kick_front", title: "Front Kick", meta: "10 boxes × 50 per leg" },
+          { id: "kick_round", title: "Roundhouse Kick", meta: "10 boxes × 50 per leg" },
+          { id: "kick_side", title: "Side Kick", meta: "10 boxes × 50 per leg" },
+          { id: "kick_back", title: "Back Kick", meta: "10 boxes × 50 per leg" },
+          { id: "kick_inside", title: "Inside-Out Kick", meta: "10 boxes × 50 per leg" },
+          { id: "kick_hook", title: "Hook Kick", meta: "10 boxes × 50 per leg" }
+        ],
+        oneStep: Array.from({ length: 15 }, (_, i) => ({
+          id: "os_" + (i + 1),
+          title: "One-Step Box #" + (i + 1),
+          meta: "2× each"
+        })),
+        extras: [
+          { id: "ex_jump", title: "Jump-Kicking Techniques", meta: "All 1st Dan+ candidates must perform" }
+        ]
+      };
 
-      const ATTENDANCE_TARGETS = [
-        { id: "prep", label: "Monday Black Belt Prep", target: 12 },
-        { id: "curr", label: "Wednesday Curriculum", target: 3 },
-        { id: "spar", label: "Sparring Classes", target: 10 },
-        { id: "swat", label: "SWAT Classes", target: 15 }
-      ];
-
-      const WRITTEN_ITEMS = [
-        { id: "w_book1", title: "Personal Development Book #1", meta: "Confirm report scope (1 page total vs. per book)" },
-        { id: "w_book2", title: "Personal Development Book #2", meta: "Confirm report scope (1 page total vs. per book)" },
-        { id: "w_report", title: "1-Page Book Report", meta: "Due before testing / confirm with Master Krantz" },
-        { id: "w_thanks", title: "2 Thank-You Letters", meta: "Write to two people" }
-      ];
-
-      const ONE_STEP_BOXES = Array.from({ length: 15 }, (_, i) => ({
-        id: "os_" + (i + 1),
-        title: "One-Step Box #" + (i + 1),
-        meta: "2× each"
-      }));
-
-      const FORMS = [
-        "Basic 1", "Basic 2", "Basic 3",
-        "Pyung Ahn 1", "Pyung Ahn 2", "Pyung Ahn 3", "Pyung Ahn 4", "Pyung Ahn 5",
-        "Bassai Dai", "Chil Sung", "Nai Han Ji", "Jin Do"
-      ].map((name, idx) => ({ id: "form_" + idx, title: name, meta: "Traditional form" }));
-
-      const KICKS = [
-        "Front Kick", "Side Kick", "Roundhouse Kick",
-        "Back Kick", "Hook Kick", "Crescent Kick"
-      ].map((name, idx) => ({ id: "kick_" + idx, title: name, meta: "10 boxes × 50 per leg" }));
-
-      const EXTRAS = [
-        { id: "ex_jump", title: "Jump-Kicking Techniques", meta: "1st Dan+ requirement check" },
-        { id: "ex_rohai", title: "Ro Hai (Bonus / 3rd Dan)", meta: "Optional / not required for Ee Dan" }
-      ];
-
-      function defaultState() {
-        const checks = {};
-        [...MILESTONES, ...WRITTEN_ITEMS, ...ONE_STEP_BOXES, ...FORMS, ...EXTRAS].forEach(it => {
-          checks[it.id] = { done: false, initials: "", date: "", note: "", updatedAt: "" };
-        });
-        const kickBoxes = {};
-        KICKS.forEach(k => {
-          kickBoxes[k.id] = Array(10).fill(false);
-        });
-        return {
-          checks,
-          kickBoxes,
-          attendance: { prep: [], curr: [], spar: [], swat: [] },
-          activity: [],
-          notes: "",
-          lastBackupAt: ""
-        };
-      }
-
-      function loadState() {
-        const base = defaultState();
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return base;
-          const parsed = JSON.parse(raw);
+      const AppState = {
+        filter: "all",
+        defaultData() {
+          const checks = {};
+          [...CATALOG.milestones, ...CATALOG.written, ...CATALOG.oneStep, ...CATALOG.extras].forEach(it => {
+            checks[it.id] = { done: false, initials: "", date: "", note: "", updatedAt: "" };
+          });
+          const formRecords = {};
+          [...CATALOG.forms, ...CATALOG.bonusForms].forEach(f => {
+            formRecords[f.id] = {
+              checked: false,
+              boxes: Array(10).fill(false),
+              initials: "",
+              date: "",
+              note: "",
+              updatedAt: ""
+            };
+          });
+          const kickBoxes = {};
+          CATALOG.kicks.forEach(k => { kickBoxes[k.id] = Array(10).fill(false); });
           return {
-            ...base,
-            ...parsed,
-            checks: { ...base.checks, ...(parsed.checks || {}) },
-            kickBoxes: { ...base.kickBoxes, ...(parsed.kickBoxes || {}) },
-            attendance: { ...base.attendance, ...(parsed.attendance || {}) },
-            activity: Array.isArray(parsed.activity) ? parsed.activity : []
+            checks,
+            formRecords,
+            kickBoxes,
+            attendance: { prep: [], curr: [], spar: [], swat: [] },
+            activity: [],
+            notes: "",
+            lastBackupAt: ""
           };
-        } catch {
-          return base;
+        },
+        load() {
+          const base = this.defaultData();
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return base;
+            const parsed = JSON.parse(raw);
+            const mergedForms = { ...base.formRecords };
+            Object.keys(mergedForms).forEach(fid => {
+              const incoming = parsed.formRecords?.[fid];
+              if (incoming) {
+                const boxes = Array.isArray(incoming.boxes) && incoming.boxes.length === 10
+                  ? incoming.boxes.map(Boolean)
+                  : Array(10).fill(false);
+                mergedForms[fid] = { ...mergedForms[fid], ...incoming, boxes };
+              }
+            });
+            return {
+              ...base,
+              ...parsed,
+              checks: { ...base.checks, ...(parsed.checks || {}) },
+              formRecords: mergedForms,
+              kickBoxes: { ...base.kickBoxes, ...(parsed.kickBoxes || {}) },
+              attendance: { ...base.attendance, ...(parsed.attendance || {}) },
+              activity: Array.isArray(parsed.activity) ? parsed.activity : []
+            };
+          } catch {
+            return base;
+          }
+        },
+        save(state) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
         }
-      }
+      };
 
-      let state = loadState();
+      let state = AppState.load();
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {}
-        renderSummary();
-      }
+      const Selectors = {
+        isFormComplete(fid) {
+          const rec = state.formRecords[fid];
+          if (!rec) return false;
+          return Boolean(rec.checked || rec.boxes.every(Boolean));
+        },
+        matchesFilter(isDone) {
+          if (AppState.filter === "done") return isDone;
+          if (AppState.filter === "open") return !isDone;
+          return true;
+        },
+        summary() {
+          const mDone = CATALOG.milestones.filter(m => state.checks[m.id]?.done).length;
+          const wDone = CATALOG.written.filter(w => state.checks[w.id]?.done).length;
+          const formsSignedOff = CATALOG.forms.filter(f => this.isFormComplete(f.id)).length;
+          const formBoxesDone = CATALOG.forms.reduce((s, f) => s + (state.formRecords[f.id]?.boxes || []).filter(Boolean).length, 0);
+          const formBoxesTotal = CATALOG.forms.length * 10;
+          const kickBoxesDone = CATALOG.kicks.reduce((s, k) => s + (state.kickBoxes[k.id] || []).filter(Boolean).length, 0);
+          const kickBoxesTotal = CATALOG.kicks.length * 10;
+          const physChecksDone = [...CATALOG.oneStep, ...CATALOG.extras].filter(p => state.checks[p.id]?.done).length;
+          const physChecksTotal = CATALOG.oneStep.length + CATALOG.extras.length;
+          const physPct = Math.round(((formBoxesDone + kickBoxesDone + physChecksDone) / (formBoxesTotal + kickBoxesTotal + physChecksTotal)) * 100);
 
-      function makeId() {
-        return String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
-      }
+          const attDone = CATALOG.attendance.reduce((s, a) => s + Math.min(a.target, (state.attendance[a.id] || []).length), 0);
+          const attTotal = CATALOG.attendance.reduce((s, a) => s + a.target, 0);
 
-      function addActivity(label, detail = "") {
-        state.activity.unshift({
-          id: makeId(),
-          at: new Date().toLocaleString(),
-          label,
-          detail
-        });
-        state.activity = state.activity.slice(0, 200);
-      }
+          const totalUnits = CATALOG.milestones.length + CATALOG.written.length + formBoxesTotal + kickBoxesTotal + physChecksTotal + attTotal;
+          const doneUnits = mDone + wDone + formBoxesDone + kickBoxesDone + physChecksDone + attDone;
+          const overallPct = Math.round((doneUnits / totalUnits) * 100);
 
-      function initEmblems() {
-        ["headerEmblemImg", "posterEmblemImg"].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.src = EMBLEM_SVG_URI;
-          el.onerror = () => { el.removeAttribute("src"); };
-        });
-      }
+          return { mDone, wDone, formsSignedOff, formBoxesDone, formBoxesTotal, kickBoxesDone, kickBoxesTotal, physPct, overallPct };
+        }
+      };
 
-      function escapeHtml(s) {
-        return String(s || "").replace(/[&<>"']/g, c => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[c]));
-      }
+      const Actions = {
+        logActivity(label, detail = "") {
+          state.activity.unshift({
+            id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8),
+            at: new Date().toLocaleString(),
+            label,
+            detail
+          });
+          state.activity = state.activity.slice(0, 200);
+        },
+        commit() {
+          AppState.save(state);
+          Renderers.summary();
+        },
+        toggleFormCheck(fid, checked) {
+          const rec = state.formRecords[fid];
+          rec.checked = checked;
+          if (checked && !rec.boxes.every(Boolean)) rec.boxes = Array(10).fill(true);
+          rec.updatedAt = new Date().toLocaleString();
+          this.logActivity(`${checked ? "Checked off" : "Unchecked"} form: ${fid}`);
+          this.commit();
+          Renderers.forms();
+        },
+        toggleFormBox(fid, idx) {
+          const rec = state.formRecords[fid];
+          rec.boxes[idx] = !rec.boxes[idx];
+          rec.checked = rec.boxes.every(Boolean);
+          rec.updatedAt = new Date().toLocaleString();
+          this.logActivity(`Form box ${idx + 1} (${fid})`, rec.boxes[idx] ? "Done" : "Cleared");
+          this.commit();
+          Renderers.forms();
+        },
+        setAllFormBoxes(fid, value) {
+          const rec = state.formRecords[fid];
+          rec.boxes = Array(10).fill(value);
+          rec.checked = value;
+          rec.updatedAt = new Date().toLocaleString();
+          this.logActivity(`${value ? "Filled all 10 boxes" : "Cleared all 10 boxes"} (${fid})`);
+          this.commit();
+          Renderers.forms();
+        },
+        updateFormMeta(fid, field, value) {
+          const rec = state.formRecords[fid];
+          rec[field] = value;
+          rec.updatedAt = new Date().toLocaleString();
+          this.commit();
+        }
+      };
 
-      function renderCheckList(containerId, items) {
-        const host = document.getElementById(containerId);
-        if (!host) return;
-        host.innerHTML = "";
-        items.forEach(it => {
-          const rec = state.checks[it.id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
-          const div = document.createElement("div");
-          div.className = "item" + (rec.done ? " done" : "");
-          div.innerHTML = `
-            <div class="item-top">
-              <label class="item-main">
-                <input type="checkbox" ${rec.done ? "checked" : ""} data-check="${it.id}" />
-                <div>
-                  <div class="item-title">${escapeHtml(it.title)}</div>
-                  <div class="item-meta">${escapeHtml(it.date || it.meta || "")}${rec.updatedAt ? " • Logged: " + escapeHtml(rec.updatedAt) : ""}</div>
-                </div>
-              </label>
-            </div>
-            <div class="log-grid">
-              <input type="text" placeholder="Initials (e.g. DK)" value="${escapeHtml(rec.initials)}" data-field="initials" data-id="${it.id}" />
-              <input type="date" value="${escapeHtml(rec.date)}" data-field="date" data-id="${it.id}" />
-              <input type="text" placeholder="Note / book title / recipient" value="${escapeHtml(rec.note)}" data-field="note" data-id="${it.id}" />
-            </div>
-          `;
-          host.appendChild(div);
-        });
-      }
-
-      function renderAttendance() {
-        const host = document.getElementById("attendanceGrid");
-        if (!host) return;
-        host.innerHTML = "";
-        ATTENDANCE_TARGETS.forEach(att => {
-          const logs = state.attendance[att.id] || [];
-          const count = logs.length;
-          const pct = Math.min(100, Math.round((count / att.target) * 100));
-          const card = document.createElement("div");
-          card.className = "att-card";
-          card.innerHTML = `
-            <div class="att-head">
-              <span>${escapeHtml(att.label)}</span>
-              <span>${count} / ${att.target}</span>
-            </div>
-            <div class="att-bar"><div class="att-fill" style="width:${pct}%"></div></div>
-            <div class="att-controls">
-              <button class="small primary" data-att-add="${att.id}">+1 Session</button>
-              <button class="small" data-att-pop="${att.id}">Undo</button>
-            </div>
-            <div class="session-list">
-              ${logs.length ? logs.map((entry, idx) => `
-                <div class="session-row">
-                  <span>${escapeHtml(entry.date)} ${entry.initials ? "• " + escapeHtml(entry.initials) : ""}</span>
-                  <button class="small" data-att-del="${att.id}:${idx}" title="Remove">×</button>
-                </div>
-              `).join("") : `<span class="muted">No sessions logged yet.</span>`}
-            </div>
-          `;
-          host.appendChild(card);
-        });
-      }
-
-      function renderKicks() {
-        const host = document.getElementById("kicksList");
-        if (!host) return;
-        host.innerHTML = "";
-        KICKS.forEach(k => {
-          const boxes = state.kickBoxes[k.id] || Array(10).fill(false);
-          const doneCount = boxes.filter(Boolean).length;
-          const div = document.createElement("div");
-          div.className = "item" + (doneCount === 10 ? " done" : "");
-          div.innerHTML = `
-            <div class="item-top">
-              <div>
-                <div class="item-title">${escapeHtml(k.title)}</div>
-                <div class="item-meta">${doneCount} / 10 boxes (${doneCount * 50} / 500 per leg)</div>
+      const Renderers = {
+        escapeHtml(s) {
+          return String(s || "").replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+          }[c]));
+        },
+        emblems() {
+          ["headerEmblemImg", "posterEmblemImg"].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.onerror = () => { el.onerror = null; el.src = EMBLEM_FALLBACK_URI; };
+            el.src = EMBLEM_PRIMARY_URI;
+          });
+        },
+        checkList(containerId, items, includeFilter = false) {
+          const host = document.getElementById(containerId);
+          if (!host) return;
+          host.innerHTML = "";
+          items.forEach(it => {
+            const rec = state.checks[it.id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
+            if (includeFilter && !Selectors.matchesFilter(rec.done)) return;
+            const div = document.createElement("div");
+            div.className = "item" + (rec.done ? " done" : "");
+            div.innerHTML = `
+              <div class="item-top">
+                <label class="item-main">
+                  <input type="checkbox" ${rec.done ? "checked" : ""} data-check="${it.id}" />
+                  <div>
+                    <div class="item-title">${this.escapeHtml(it.title)}</div>
+                    <div class="item-meta">${this.escapeHtml(it.date || it.meta || "")}${rec.updatedAt ? " • Logged: " + this.escapeHtml(rec.updatedAt) : ""}</div>
+                  </div>
+                </label>
               </div>
-              <button class="small" data-kick-reset="${k.id}">Reset</button>
-            </div>
-            <div class="boxes">
-              ${boxes.map((on, i) => `
-                <button class="box-btn ${on ? "on" : ""}" data-kick-box="${k.id}:${i}">${i + 1}</button>
-              `).join("")}
-            </div>
-          `;
-          host.appendChild(div);
-        });
-      }
-
-      function renderSummary() {
-        const mDone = MILESTONES.filter(m => state.checks[m.id]?.done).length;
-        document.getElementById("milestonesTag").textContent = `${mDone} / ${MILESTONES.length}`;
-
-        const wDone = WRITTEN_ITEMS.filter(w => state.checks[w.id]?.done).length;
-        document.getElementById("writtenTag").textContent = `${wDone} / ${WRITTEN_ITEMS.length}`;
-
-        const physItems = [...ONE_STEP_BOXES, ...FORMS, { id: "ex_jump" }];
-        const pCheckDone = physItems.filter(p => state.checks[p.id]?.done).length;
-        const kickBoxesDone = KICKS.reduce((sum, k) => sum + (state.kickBoxes[k.id] || []).filter(Boolean).length, 0);
-        const kickBoxesTotal = KICKS.length * 10;
-        const pPct = Math.round(((pCheckDone + kickBoxesDone) / (physItems.length + kickBoxesTotal)) * 100);
-        document.getElementById("physicalTag").textContent = `${pPct}%`;
-
-        const attDone = ATTENDANCE_TARGETS.reduce((s, a) => s + Math.min(a.target, (state.attendance[a.id] || []).length), 0);
-        const attTotal = ATTENDANCE_TARGETS.reduce((s, a) => s + a.target, 0);
-
-        const totalUnits = MILESTONES.length + WRITTEN_ITEMS.length + physItems.length + kickBoxesTotal + attTotal;
-        const doneUnits = mDone + wDone + pCheckDone + kickBoxesDone + attDone;
-        const overallPct = Math.round((doneUnits / totalUnits) * 100);
-        document.getElementById("overallPctPill").textContent = `${overallPct}% Complete`;
-        document.getElementById("lastBackupLabel").textContent = "Last JSON backup: " + (state.lastBackupAt || "never");
-      }
+              <div class="log-grid">
+                <input type="text" placeholder="Initials (e.g. DK)" value="${this.escapeHtml(rec.initials)}" data-field="initials" data-id="${it.id}" />
+                <input type="date" value="${this.escapeHtml(rec.date)}" data-field="date" data-id="${it.id}" />
+                <input type="text" placeholder="Note / book title / recipient" value="${this.escapeHtml(rec.note)}" data-field="note" data-id="${it.id}" />
+              </div>
+            `;
+            host.appendChild(div);
+          });
+        },
+        renderFormRows(host, items) {
+          host.innerHTML = "";
+          items.forEach(f => {
+            const rec = state.formRecords[f.id];
+            const done = Selectors.isFormComplete(f.id);
+            if (!Selectors.matchesFilter(done)) return;
+            const boxCount = rec.boxes.filter(Boolean).length;
+            const div = document.createElement("div");
+            div.className = "item" + (done ? " done" : "");
+            div.innerHTML = `
+              <div class="item-top">
+                <label class="item-main">
+                  <input type="checkbox" ${rec.checked ? "checked" : ""} data-form-check="${f.id}" />
+                  <div>
+                    <div class="item-title">${this.escapeHtml(f.title)}</div>
+                    <div class="item-meta">${this.escapeHtml(f.meta)} • ${boxCount}/10 boxes (${boxCount * f.repsPerBox}/${10 * f.repsPerBox} reps)${rec.updatedAt ? " • " + this.escapeHtml(rec.updatedAt) : ""}</div>
+                  </div>
+                </label>
+                <div class="btn-row">
+                  <button class="small" data-form-fill="${f.id}">Fill 10</button>
+                  <button class="small" data-form-clear="${f.id}">Clear</button>
+                </div>
+              </div>
+              <div class="boxes">
+                ${rec.boxes.map((on, i) => `
+                  <button class="box-btn ${on ? "on" : ""}" data-form-box="${f.id}:${i}" title="${f.repsPerBox}× reps">${i + 1}</button>
+                `).join("")}
+              </div>
+              <div class="log-grid">
+                <input type="text" placeholder="Initials (e.g. DK)" value="${this.escapeHtml(rec.initials)}" data-form-field="initials" data-id="${f.id}" />
+                <input type="date" value="${this.escapeHtml(rec.date)}" data-form-field="date" data-id="${f.id}" />
+                <input type="text" placeholder="Form notes / pretest feedback" value="${this.escapeHtml(rec.note)}" data-form-field="note" data-id="${f.id}" />
+              </div>
+            `;
+            host.appendChild(div);
+          });
+        },
+        forms() {
+          const mainHost = document.getElementById("formsBoxesList");
+          const bonusHost = document.getElementById("extrasBonusList");
+          if (mainHost) this.renderFormRows(mainHost, CATALOG.forms);
+          if (bonusHost) this.renderFormRows(bonusHost, CATALOG.bonusForms);
+        },
+        kicks() {
+          const host = document.getElementById("kicksList");
+          if (!host) return;
+          host.innerHTML = "";
+          CATALOG.kicks.forEach(k => {
+            const boxes = state.kickBoxes[k.id] || Array(10).fill(false);
+            const doneCount = boxes.filter(Boolean).length;
+            const isDone = doneCount === 10;
+            if (!Selectors.matchesFilter(isDone)) return;
+            const div = document.createElement("div");
+            div.className = "item" + (isDone ? " done" : "");
+            div.innerHTML = `
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${this.escapeHtml(k.title)}</div>
+                  <div class="item-meta">${doneCount} / 10 boxes (${doneCount * 50} / 500 per leg)</div>
+                </div>
+                <button class="small" data-kick-reset="${k.id}">Reset</button>
+              </div>
+              <div class="boxes">
+                ${boxes.map((on, i) => `
+                  <button class="box-btn ${on ? "on" : ""}" data-kick-box="${k.id}:${i}">${i + 1}</button>
+                `).join("")}
+              </div>
+            `;
+            host.appendChild(div);
+          });
+        },
+        attendance() {
+          const host = document.getElementById("attendanceGrid");
+          if (!host) return;
+          host.innerHTML = "";
+          CATALOG.attendance.forEach(att => {
+            const logs = state.attendance[att.id] || [];
+            const count = logs.length;
+            const pct = Math.min(100, Math.round((count / att.target) * 100));
+            const card = document.createElement("div");
+            card.className = "att-card";
+            card.innerHTML = `
+              <div class="att-head">
+                <span>${this.escapeHtml(att.label)}</span>
+                <span>${count} / ${att.target}</span>
+              </div>
+              <div class="att-bar"><div class="att-fill" style="width:${pct}%"></div></div>
+              <div class="att-controls">
+                <button class="small primary" data-att-add="${att.id}">+1 Session</button>
+                <button class="small" data-att-pop="${att.id}">Undo</button>
+              </div>
+              <div class="session-list">
+                ${logs.length ? logs.map((entry, idx) => `
+                  <div class="session-row">
+                    <span>${this.escapeHtml(entry.date)} ${entry.initials ? "• " + this.escapeHtml(entry.initials) : ""}</span>
+                    <button class="small" data-att-del="${att.id}:${idx}" title="Remove">×</button>
+                  </div>
+                `).join("") : `<span class="muted">No sessions logged yet.</span>`}
+              </div>
+            `;
+            host.appendChild(card);
+          });
+        },
+        summary() {
+          const s = Selectors.summary();
+          document.getElementById("milestonesTag").textContent = `${s.mDone} / ${CATALOG.milestones.length}`;
+          document.getElementById("writtenTag").textContent = `${s.wDone} / ${CATALOG.written.length}`;
+          document.getElementById("formsSummaryTag").textContent = `Forms ${s.formsSignedOff} / ${CATALOG.forms.length}`;
+          document.getElementById("physicalTag").textContent = `${s.physPct}%`;
+          document.getElementById("overallPctPill").textContent = `${s.overallPct}% Complete`;
+          document.getElementById("lastBackupLabel").textContent = "Last JSON backup: " + (state.lastBackupAt || "never");
+          document.getElementById("execReadinessLabel").textContent =
+            `${s.formBoxesDone}/${s.formBoxesTotal} form boxes • ${s.kickBoxesDone}/${s.kickBoxesTotal} kick boxes`;
+        },
+        all() {
+          this.emblems();
+          this.checkList("milestonesList", CATALOG.milestones);
+          this.checkList("writtenList", CATALOG.written);
+          this.checkList("oneStepList", CATALOG.oneStep, true);
+          this.checkList("extrasCheckList", CATALOG.extras, true);
+          this.forms();
+          this.kicks();
+          this.attendance();
+          this.summary();
+        }
+      };
 
       function updateCountdown() {
         const now = Date.now();
@@ -864,6 +1030,16 @@
       }
 
       document.addEventListener("change", e => {
+        const formCb = e.target.closest("input[type='checkbox'][data-form-check]");
+        if (formCb) {
+          Actions.toggleFormCheck(formCb.dataset.formCheck, formCb.checked);
+          return;
+        }
+        const formField = e.target.closest("[data-form-field]");
+        if (formField) {
+          Actions.updateFormMeta(formField.dataset.id, formField.dataset.formField, formField.value);
+          return;
+        }
         const cb = e.target.closest("input[type='checkbox'][data-check]");
         if (cb) {
           const id = cb.dataset.check;
@@ -871,12 +1047,11 @@
           rec.done = cb.checked;
           rec.updatedAt = new Date().toLocaleString();
           state.checks[id] = rec;
-          addActivity(rec.done ? `Checked: ${id}` : `Unchecked: ${id}`, rec.note || "");
-          saveState();
-          renderAllLists();
+          Actions.logActivity(rec.done ? `Checked: ${id}` : `Unchecked: ${id}`, rec.note || "");
+          Actions.commit();
+          Renderers.all();
           return;
         }
-
         const field = e.target.closest("[data-field]");
         if (field) {
           const id = field.dataset.id;
@@ -884,7 +1059,7 @@
           state.checks[id] = state.checks[id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
           state.checks[id][key] = field.value;
           state.checks[id].updatedAt = new Date().toLocaleString();
-          saveState();
+          Actions.commit();
         }
       });
 
@@ -892,53 +1067,68 @@
         const btn = e.target.closest("button");
         if (!btn) return;
 
+        const filterMode = btn.dataset.filter;
+        if (filterMode) {
+          AppState.filter = filterMode;
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active-filter", b.dataset.filter === filterMode));
+          Renderers.forms();
+          Renderers.kicks();
+          Renderers.checkList("oneStepList", CATALOG.oneStep, true);
+          Renderers.checkList("extrasCheckList", CATALOG.extras, true);
+          return;
+        }
+
+        const formBox = btn.dataset.formBox;
+        if (formBox) {
+          const [fid, iStr] = formBox.split(":");
+          Actions.toggleFormBox(fid, Number(iStr));
+          return;
+        }
+        if (btn.dataset.formFill) { Actions.setAllFormBoxes(btn.dataset.formFill, true); return; }
+        if (btn.dataset.formClear) { Actions.setAllFormBoxes(btn.dataset.formClear, false); return; }
+
         const addId = btn.dataset.attAdd;
         if (addId) {
           const initials = prompt("Instructor initials (optional):", "DK") || "";
           const today = new Date().toISOString().slice(0, 10);
           state.attendance[addId] = state.attendance[addId] || [];
           state.attendance[addId].push({ date: today, initials: initials.trim() });
-          addActivity(`Attendance +1 (${addId})`, initials.trim());
-          saveState();
-          renderAttendance();
+          Actions.logActivity(`Attendance +1 (${addId})`, initials.trim());
+          Actions.commit();
+          Renderers.attendance();
           return;
         }
-
         const popId = btn.dataset.attPop;
         if (popId && (state.attendance[popId] || []).length) {
           state.attendance[popId].pop();
-          addActivity(`Attendance undo (${popId})`);
-          saveState();
-          renderAttendance();
+          Actions.logActivity(`Attendance undo (${popId})`);
+          Actions.commit();
+          Renderers.attendance();
           return;
         }
-
         const delKey = btn.dataset.attDel;
         if (delKey) {
           const [attId, idxStr] = delKey.split(":");
           (state.attendance[attId] || []).splice(Number(idxStr), 1);
-          saveState();
-          renderAttendance();
+          Actions.commit();
+          Renderers.attendance();
           return;
         }
-
         const kickBox = btn.dataset.kickBox;
         if (kickBox) {
           const [kid, iStr] = kickBox.split(":");
           const i = Number(iStr);
           state.kickBoxes[kid][i] = !state.kickBoxes[kid][i];
-          addActivity(`Kick box ${i + 1} (${kid})`, state.kickBoxes[kid][i] ? "Done" : "Cleared");
-          saveState();
-          renderKicks();
+          Actions.logActivity(`Kick box ${i + 1} (${kid})`, state.kickBoxes[kid][i] ? "Done" : "Cleared");
+          Actions.commit();
+          Renderers.kicks();
           return;
         }
-
-        const kickReset = btn.dataset.kickReset;
-        if (kickReset) {
-          state.kickBoxes[kickReset] = Array(10).fill(false);
-          addActivity(`Reset kicks (${kickReset})`);
-          saveState();
-          renderKicks();
+        if (btn.dataset.kickReset) {
+          state.kickBoxes[btn.dataset.kickReset] = Array(10).fill(false);
+          Actions.logActivity(`Reset kicks (${btn.dataset.kickReset})`);
+          Actions.commit();
+          Renderers.kicks();
         }
       });
 
@@ -950,14 +1140,14 @@
         document.getElementById("drawerTitle").textContent = "Prep Notes";
         document.getElementById("drawerBody").innerHTML = `
           <p class="muted">Confirm with Master Krantz whether the 1-page book report is 1 page total or per book, and due dates for thank-you letters.</p>
-          <textarea id="notesArea" rows="12" placeholder="Write notes here...">${escapeHtml(state.notes)}</textarea>
+          <textarea id="notesArea" rows="12" placeholder="Write notes here...">${Renderers.escapeHtml(state.notes)}</textarea>
           <button class="primary" id="saveNotesBtn" style="margin-top:8px;">Save Notes</button>
         `;
         backdrop.classList.add("open");
         document.getElementById("saveNotesBtn").onclick = () => {
           state.notes = document.getElementById("notesArea").value;
-          addActivity("Updated prep notes");
-          saveState();
+          Actions.logActivity("Updated prep notes");
+          Actions.commit();
           backdrop.classList.remove("open");
         };
       };
@@ -965,7 +1155,7 @@
       document.getElementById("openLogDrawerBtn").onclick = () => {
         document.getElementById("drawerTitle").textContent = "Activity Log";
         const rows = state.activity.length
-          ? state.activity.map(a => `<div class="session-row"><div><strong>${escapeHtml(a.label)}</strong><div class="muted">${escapeHtml(a.at)}</div></div><span>${escapeHtml(a.detail)}</span></div>`).join("")
+          ? state.activity.map(a => `<div class="session-row"><div><strong>${Renderers.escapeHtml(a.label)}</strong><div class="muted">${Renderers.escapeHtml(a.at)}</div></div><span>${Renderers.escapeHtml(a.detail)}</span></div>`).join("")
           : `<p class="muted">No activity recorded yet.</p>`;
         document.getElementById("drawerBody").innerHTML = `<div class="checklist">${rows}</div>`;
         backdrop.classList.add("open");
@@ -973,14 +1163,16 @@
 
       document.getElementById("exportJsonBtn").onclick = () => {
         state.lastBackupAt = new Date().toLocaleString();
-        saveState();
+        Actions.commit();
         downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "ee-dan-prep-backup.json");
       };
 
       document.getElementById("exportTxtBtn").onclick = () => {
         const lines = [
           "Ee Dan Prep Summary — Erin McManus (Cho Dan)",
-          ...ATTENDANCE_TARGETS.map(a => `- ${a.label}: ${(state.attendance[a.id] || []).length} / ${a.target}`),
+          ...CATALOG.forms.map(f => `- ${f.title}: ${Selectors.isFormComplete(f.id) ? "DONE" : "OPEN"} (${(state.formRecords[f.id]?.boxes || []).filter(Boolean).length}/10 boxes)`),
+          ...CATALOG.kicks.map(k => `- ${k.title}: ${(state.kickBoxes[k.id] || []).filter(Boolean).length}/10 boxes`),
+          ...CATALOG.attendance.map(a => `- ${a.label}: ${(state.attendance[a.id] || []).length}/${a.target}`),
           "",
           "Notes:",
           state.notes || "(none)"
@@ -993,10 +1185,10 @@
         if (!file) return;
         try {
           const parsed = JSON.parse(await file.text());
-          state = { ...defaultState(), ...parsed };
-          addActivity("Imported JSON backup");
-          saveState();
-          renderAll();
+          state = { ...AppState.defaultData(), ...parsed };
+          Actions.logActivity("Imported JSON backup");
+          Actions.commit();
+          Renderers.all();
         } catch {
           alert("Invalid JSON file.");
         }
@@ -1005,9 +1197,9 @@
 
       document.getElementById("resetAllBtn").onclick = () => {
         if (!confirm("Reset all Ee Dan prep check-offs, attendance logs, and notes?")) return;
-        state = defaultState();
-        saveState();
-        renderAll();
+        state = AppState.defaultData();
+        Actions.commit();
+        Renderers.all();
       };
 
       function downloadBlob(blob, filename) {
@@ -1019,26 +1211,9 @@
         URL.revokeObjectURL(url);
       }
 
-      function renderAllLists() {
-        renderCheckList("milestonesList", MILESTONES);
-        renderCheckList("writtenList", WRITTEN_ITEMS);
-        renderCheckList("oneStepList", ONE_STEP_BOXES);
-        renderCheckList("formsList", FORMS);
-        renderCheckList("kicksList", KICKS);
-        renderCheckList("extrasList", EXTRAS);
-      }
-
-      function renderAll() {
-        initEmblems();
-        renderAllLists();
-        renderAttendance();
-        renderKicks();
-        renderSummary();
-        updateCountdown();
-      }
-
       try {
-        renderAll();
+        Renderers.all();
+        updateCountdown();
         setInterval(updateCountdown, 1000);
       } catch (err) {
         showError(err && err.message ? err.message : String(err));
