@@ -47,6 +47,17 @@
       padding: 16px;
     }
 
+    .error-banner {
+      display: none;
+      background: #ffe4e6;
+      color: #881337;
+      border: 3px solid #881337;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      white-space: pre-wrap;
+    }
+
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -105,5 +116,934 @@
       color: var(--ink);
       border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 4px 1
-}
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .poster {
+      position: relative;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          -24deg,
+          rgba(255, 255, 255, 0.08) 0 8px,
+          transparent 8px 22px
+        ),
+        linear-gradient(135deg, #1b2438 0%, var(--blue) 58%, var(--red) 100%);
+      color: #fff;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .poster { grid-template-columns: 1fr; }
+    }
+
+    .comic-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 6px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 6px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .time-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .time-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 14px;
+      background: rgba(255,255,255,0.22);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .ninja-art {
+      width: 128px;
+      height: 128px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      position: relative;
+      justify-self: center;
+    }
+
+    .poster-emblem {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .poster-emblem img,
+    .poster-emblem svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-label {
+      cursor: pointer;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:active, .btn-label:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    button.primary { background: var(--gold); }
+    button.danger { background: #ffe4e6; color: #881337; }
+    button.small { padding: 4px 8px; font-size: 0.78rem; box-shadow: 2px 2px 0 var(--ink); }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      background: #e9eefb;
+      color: var(--blue);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 800;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #fff;
+      display: grid;
+      gap: 6px;
+    }
+
+    .item.done {
+      background: #eefaf3;
+      border-color: var(--green);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .item-main input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .item-title { font-weight: 700; }
+    .item-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .log-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 6px;
+    }
+
+    input[type="text"], input[type="date"], textarea, select {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .att-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .att-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      display: grid;
+      gap: 7px;
+    }
+
+    .att-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 800;
+    }
+
+    .att-bar {
+      height: 10px;
+      background: #e5e7eb;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .att-fill {
+      height: 100%;
+      background: var(--blue);
+      width: 0%;
+    }
+
+    .att-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .session-list {
+      max-height: 120px;
+      overflow: auto;
+      font-size: 0.76rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .session-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      background: #f6f7fb;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .box-btn {
+      padding: 5px 0;
+      font-size: 0.72rem;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .box-btn.on {
+      background: var(--green);
+      color: #fff;
+    }
+
+    details {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: #fff;
+      margin-top: 10px;
+    }
+
+    summary {
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(440px, 100vw);
+      background: var(--paper);
+      border-left: var(--border);
+      height: 100%;
+      padding: 16px;
+      overflow: auto;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .muted { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="error-banner" id="errorBanner"></div>
+
+    <header class="card topbar">
+      <div class="brand">
+        <div class="emblem-badge" aria-label="Litchfield Tang Soo Do emblem">
+          <img id="headerEmblemImg" alt="Litchfield Tang Soo Do" />
+        </div>
+        <div>
+          <h1>Ee Dan Prep Tracker</h1>
+          <div class="sub">Erin McManus • Cho Dan → Ee Dan • Litchfield Tang Soo Do (Master Krantz)</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill" id="overallPctPill">0% Complete</span>
+        <button class="small primary" id="openLogDrawerBtn">Activity Log</button>
+        <button class="small" id="openNotesDrawerBtn">Notes</button>
+      </div>
+    </header>
+
+    <section class="poster" aria-label="Ninja Countdown Poster">
+      <div>
+        <span class="comic-tag">Ninja Countdown • Testing Apr 30 – May 1, 2027</span>
+        <div style="font-size:1.15rem;font-weight:900;">Start: Dec 18, 2026 → Target: Apr 30, 2027 (9:00 AM)</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="time-box"><div class="time-num" id="cdDays">--</div><div class="time-lbl">Days</div></div>
+          <div class="time-box"><div class="time-num" id="cdHours">--</div><div class="time-lbl">Hours</div></div>
+          <div class="time-box"><div class="time-num" id="cdMins">--</div><div class="time-lbl">Mins</div></div>
+          <div class="time-box"><div class="time-num" id="cdSecs">--</div><div class="time-lbl">Secs</div></div>
+        </div>
+        <div class="progress-track" title="Timeline progress">
+          <div class="progress-fill" id="timelineFill"></div>
+        </div>
+        <div class="sub" id="timelineLabel" style="margin-top:6px;">Timeline: 0%</div>
+      </div>
+
+      <div class="ninja-art" aria-hidden="true">
+        <div class="poster-emblem">
+          <img id="posterEmblemImg" alt="" />
+        </div>
+        <svg viewBox="0 0 120 120" width="108" height="108">
+          <path d="M12 42 L28 48 L16 58 Z" fill="#c81d25" stroke="#171923" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M8 52 L26 53 L12 66 Z" fill="#c81d25" stroke="#171923" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="62" cy="48" r="24" fill="#171923"/>
+          <rect x="38" y="39" width="48" height="10" fill="#c81d25" stroke="#171923" stroke-width="2.5"/>
+          <ellipse cx="52" cy="54" rx="5.5" ry="4" fill="#fff"/>
+          <ellipse cx="72" cy="54" rx="5.5" ry="4" fill="#fff"/>
+          <circle cx="53" cy="54" r="2.2" fill="#171923"/>
+          <circle cx="71" cy="54" r="2.2" fill="#171923"/>
+          <path d="M36 76 Q62 70 88 76 L94 110 L30 110 Z" fill="#183b8c" stroke="#171923" stroke-width="3.5"/>
+          <rect x="33" y="92" width="58" height="9" fill="#171923"/>
+          <path d="M62 96 L78 108 M62 96 L48 108" stroke="#171923" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card backup-bar">
+      <div>
+        <strong>Backup &amp; Sync</strong>
+        <div class="muted" id="lastBackupLabel">Last JSON backup: never</div>
+      </div>
+      <div class="btn-row">
+        <button class="primary" id="exportJsonBtn">Export JSON</button>
+        <button id="exportTxtBtn">Export TXT</button>
+        <label class="btn-label">Import JSON <input type="file" id="importJsonInput" accept=".json,application/json" hidden /></label>
+        <button class="danger" id="resetAllBtn">Reset All</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Deadlines &amp; Milestones <span class="section-tag" id="milestonesTag">0 / 10</span></h2>
+      <div class="checklist" id="milestonesList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Attendance Targets <span class="section-tag">12 / 3 / 10 / 15</span></h2>
+      <div class="att-grid" id="attendanceGrid"></div>
+
+      <h2 style="margin-top:16px;">Books, Report &amp; Thank-You Letters <span class="section-tag" id="writtenTag">0 / 4</span></h2>
+      <div class="checklist" id="writtenList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Physical Requirements <span class="section-tag" id="physicalTag">0%</span></h2>
+
+      <h3 style="margin:10px 0 6px;font-size:0.95rem;">One-Step Sparring (15 Boxes, 2× Each)</h3>
+      <div class="checklist" id="oneStepList"></div>
+
+      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Traditional Forms</h3>
+      <div class="checklist" id="formsList"></div>
+
+      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Basic Kicking (10 Boxes × 50 per leg)</h3>
+      <div class="checklist" id="kicksList"></div>
+
+      <details>
+        <summary>Extras &amp; Optional (Jump-Kicking Check &amp; 3rd Dan Bonus Ro Hai)</summary>
+        <div class="checklist" id="extrasList" style="margin-top:8px;"></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="drawerTitle" style="margin:0;">Drawer</h2>
+        <button class="small" id="closeDrawerBtn">Close</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById("errorBanner");
+      function showError(msg) {
+        if (!banner) return;
+        banner.style.display = "block";
+        banner.textContent = "Script error:\n" + msg;
+      }
+      window.addEventListener("error", e => showError(e.message + (e.lineno ? " (line " + e.lineno + ")" : "")));
+
+      const STORAGE_KEY = "ltsd_ee_dan_prep_v2";
+      const START_ISO = "2026-12-18T14:56:00-05:00";
+      const TARGET_ISO = "2027-04-30T09:00:00-04:00";
+
+      const EMBLEM_SVG_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+        '<circle cx="100" cy="100" r="95" fill="#183b8c" stroke="#c81d25" stroke-width="10"/>' +
+        '<circle cx="100" cy="100" r="64" fill="#fff" stroke="#c81d25" stroke-width="6"/>' +
+        '<path d="M100 46 A54 54 0 0 1 154 100 A27 27 0 0 1 100 100 A27 27 0 0 0 46 100 A54 54 0 0 1 100 46 Z" fill="#c81d25"/>' +
+        '<path d="M100 154 A54 54 0 0 1 46 100 A27 27 0 0 1 100 100 A27 27 0 0 0 154 100 A54 54 0 0 1 100 154 Z" fill="#183b8c"/>' +
+        '<text x="100" y="34" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" font-family="sans-serif">LITCHFIELD TANG SOO DO</text>' +
+        '</svg>'
+      );
+
+      const MILESTONES = [
+        { id: "m_pre1", title: "Pretest 1", date: "Dec 11, 2026" },
+        { id: "m_redo", title: "Redo Session", date: "Jan 6, 2027 (6:30 PM)" },
+        { id: "m_pre2", title: "Pretest 2", date: "Jan 29, 2027" },
+        { id: "m_fee", title: "$250 Testing Fee Due", date: "Feb 27, 2027" },
+        { id: "m_rec", title: "Letter of Recommendation Due", date: "Feb 27, 2027" },
+        { id: "m_essay", title: "2,000-Word Double-Spaced Essay Due", date: "Mar 29, 2027" },
+        { id: "m_pre3", title: "Pretest 3", date: "Apr 2, 2027" },
+        { id: "m_sendoff", title: "Send-Off", date: "Apr 29, 2027" },
+        { id: "m_test", title: "Ee Dan Testing", date: "Apr 30 – May 1, 2027" },
+        { id: "m_init", title: "Black Belt Initiation Ceremony", date: "May 5, 2027 (6:45 PM)" }
+      ];
+
+      const ATTENDANCE_TARGETS = [
+        { id: "prep", label: "Monday Black Belt Prep", target: 12 },
+        { id: "curr", label: "Wednesday Curriculum", target: 3 },
+        { id: "spar", label: "Sparring Classes", target: 10 },
+        { id: "swat", label: "SWAT Classes", target: 15 }
+      ];
+
+      const WRITTEN_ITEMS = [
+        { id: "w_book1", title: "Personal Development Book #1", meta: "Confirm report scope (1 page total vs. per book)" },
+        { id: "w_book2", title: "Personal Development Book #2", meta: "Confirm report scope (1 page total vs. per book)" },
+        { id: "w_report", title: "1-Page Book Report", meta: "Due before testing / confirm with Master Krantz" },
+        { id: "w_thanks", title: "2 Thank-You Letters", meta: "Write to two people" }
+      ];
+
+      const ONE_STEP_BOXES = Array.from({ length: 15 }, (_, i) => ({
+        id: "os_" + (i + 1),
+        title: "One-Step Box #" + (i + 1),
+        meta: "2× each"
+      }));
+
+      const FORMS = [
+        "Basic 1", "Basic 2", "Basic 3",
+        "Pyung Ahn 1", "Pyung Ahn 2", "Pyung Ahn 3", "Pyung Ahn 4", "Pyung Ahn 5",
+        "Bassai Dai", "Chil Sung", "Nai Han Ji", "Jin Do"
+      ].map((name, idx) => ({ id: "form_" + idx, title: name, meta: "Traditional form" }));
+
+      const KICKS = [
+        "Front Kick", "Side Kick", "Roundhouse Kick",
+        "Back Kick", "Hook Kick", "Crescent Kick"
+      ].map((name, idx) => ({ id: "kick_" + idx, title: name, meta: "10 boxes × 50 per leg" }));
+
+      const EXTRAS = [
+        { id: "ex_jump", title: "Jump-Kicking Techniques", meta: "1st Dan+ requirement check" },
+        { id: "ex_rohai", title: "Ro Hai (Bonus / 3rd Dan)", meta: "Optional / not required for Ee Dan" }
+      ];
+
+      function defaultState() {
+        const checks = {};
+        [...MILESTONES, ...WRITTEN_ITEMS, ...ONE_STEP_BOXES, ...FORMS, ...EXTRAS].forEach(it => {
+          checks[it.id] = { done: false, initials: "", date: "", note: "", updatedAt: "" };
+        });
+        const kickBoxes = {};
+        KICKS.forEach(k => {
+          kickBoxes[k.id] = Array(10).fill(false);
+        });
+        return {
+          checks,
+          kickBoxes,
+          attendance: { prep: [], curr: [], spar: [], swat: [] },
+          activity: [],
+          notes: "",
+          lastBackupAt: ""
+        };
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            checks: { ...base.checks, ...(parsed.checks || {}) },
+            kickBoxes: { ...base.kickBoxes, ...(parsed.kickBoxes || {}) },
+            attendance: { ...base.attendance, ...(parsed.attendance || {}) },
+            activity: Array.isArray(parsed.activity) ? parsed.activity : []
+          };
+        } catch {
+          return base;
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+        renderSummary();
+      }
+
+      function makeId() {
+        return String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function addActivity(label, detail = "") {
+        state.activity.unshift({
+          id: makeId(),
+          at: new Date().toLocaleString(),
+          label,
+          detail
+        });
+        state.activity = state.activity.slice(0, 200);
+      }
+
+      function initEmblems() {
+        ["headerEmblemImg", "posterEmblemImg"].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.src = EMBLEM_SVG_URI;
+          el.onerror = () => { el.removeAttribute("src"); };
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function renderCheckList(containerId, items) {
+        const host = document.getElementById(containerId);
+        if (!host) return;
+        host.innerHTML = "";
+        items.forEach(it => {
+          const rec = state.checks[it.id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
+          const div = document.createElement("div");
+          div.className = "item" + (rec.done ? " done" : "");
+          div.innerHTML = `
+            <div class="item-top">
+              <label class="item-main">
+                <input type="checkbox" ${rec.done ? "checked" : ""} data-check="${it.id}" />
+                <div>
+                  <div class="item-title">${escapeHtml(it.title)}</div>
+                  <div class="item-meta">${escapeHtml(it.date || it.meta || "")}${rec.updatedAt ? " • Logged: " + escapeHtml(rec.updatedAt) : ""}</div>
+                </div>
+              </label>
+            </div>
+            <div class="log-grid">
+              <input type="text" placeholder="Initials (e.g. DK)" value="${escapeHtml(rec.initials)}" data-field="initials" data-id="${it.id}" />
+              <input type="date" value="${escapeHtml(rec.date)}" data-field="date" data-id="${it.id}" />
+              <input type="text" placeholder="Note / book title / recipient" value="${escapeHtml(rec.note)}" data-field="note" data-id="${it.id}" />
+            </div>
+          `;
+          host.appendChild(div);
+        });
+      }
+
+      function renderAttendance() {
+        const host = document.getElementById("attendanceGrid");
+        if (!host) return;
+        host.innerHTML = "";
+        ATTENDANCE_TARGETS.forEach(att => {
+          const logs = state.attendance[att.id] || [];
+          const count = logs.length;
+          const pct = Math.min(100, Math.round((count / att.target) * 100));
+          const card = document.createElement("div");
+          card.className = "att-card";
+          card.innerHTML = `
+            <div class="att-head">
+              <span>${escapeHtml(att.label)}</span>
+              <span>${count} / ${att.target}</span>
+            </div>
+            <div class="att-bar"><div class="att-fill" style="width:${pct}%"></div></div>
+            <div class="att-controls">
+              <button class="small primary" data-att-add="${att.id}">+1 Session</button>
+              <button class="small" data-att-pop="${att.id}">Undo</button>
+            </div>
+            <div class="session-list">
+              ${logs.length ? logs.map((entry, idx) => `
+                <div class="session-row">
+                  <span>${escapeHtml(entry.date)} ${entry.initials ? "• " + escapeHtml(entry.initials) : ""}</span>
+                  <button class="small" data-att-del="${att.id}:${idx}" title="Remove">×</button>
+                </div>
+              `).join("") : `<span class="muted">No sessions logged yet.</span>`}
+            </div>
+          `;
+          host.appendChild(card);
+        });
+      }
+
+      function renderKicks() {
+        const host = document.getElementById("kicksList");
+        if (!host) return;
+        host.innerHTML = "";
+        KICKS.forEach(k => {
+          const boxes = state.kickBoxes[k.id] || Array(10).fill(false);
+          const doneCount = boxes.filter(Boolean).length;
+          const div = document.createElement("div");
+          div.className = "item" + (doneCount === 10 ? " done" : "");
+          div.innerHTML = `
+            <div class="item-top">
+              <div>
+                <div class="item-title">${escapeHtml(k.title)}</div>
+                <div class="item-meta">${doneCount} / 10 boxes (${doneCount * 50} / 500 per leg)</div>
+              </div>
+              <button class="small" data-kick-reset="${k.id}">Reset</button>
+            </div>
+            <div class="boxes">
+              ${boxes.map((on, i) => `
+                <button class="box-btn ${on ? "on" : ""}" data-kick-box="${k.id}:${i}">${i + 1}</button>
+              `).join("")}
+            </div>
+          `;
+          host.appendChild(div);
+        });
+      }
+
+      function renderSummary() {
+        const mDone = MILESTONES.filter(m => state.checks[m.id]?.done).length;
+        document.getElementById("milestonesTag").textContent = `${mDone} / ${MILESTONES.length}`;
+
+        const wDone = WRITTEN_ITEMS.filter(w => state.checks[w.id]?.done).length;
+        document.getElementById("writtenTag").textContent = `${wDone} / ${WRITTEN_ITEMS.length}`;
+
+        const physItems = [...ONE_STEP_BOXES, ...FORMS, { id: "ex_jump" }];
+        const pCheckDone = physItems.filter(p => state.checks[p.id]?.done).length;
+        const kickBoxesDone = KICKS.reduce((sum, k) => sum + (state.kickBoxes[k.id] || []).filter(Boolean).length, 0);
+        const kickBoxesTotal = KICKS.length * 10;
+        const pPct = Math.round(((pCheckDone + kickBoxesDone) / (physItems.length + kickBoxesTotal)) * 100);
+        document.getElementById("physicalTag").textContent = `${pPct}%`;
+
+        const attDone = ATTENDANCE_TARGETS.reduce((s, a) => s + Math.min(a.target, (state.attendance[a.id] || []).length), 0);
+        const attTotal = ATTENDANCE_TARGETS.reduce((s, a) => s + a.target, 0);
+
+        const totalUnits = MILESTONES.length + WRITTEN_ITEMS.length + physItems.length + kickBoxesTotal + attTotal;
+        const doneUnits = mDone + wDone + pCheckDone + kickBoxesDone + attDone;
+        const overallPct = Math.round((doneUnits / totalUnits) * 100);
+        document.getElementById("overallPctPill").textContent = `${overallPct}% Complete`;
+        document.getElementById("lastBackupLabel").textContent = "Last JSON backup: " + (state.lastBackupAt || "never");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const start = new Date(START_ISO).getTime();
+        const target = new Date(TARGET_ISO).getTime();
+        const diff = Math.max(0, target - now);
+
+        document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000));
+        document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+
+        const span = Math.max(1, target - start);
+        const pct = Math.min(100, Math.max(0, ((now - start) / span) * 100));
+        document.getElementById("timelineFill").style.width = `${pct.toFixed(1)}%`;
+        document.getElementById("timelineLabel").textContent = `Timeline elapsed: ${pct.toFixed(1)}%`;
+      }
+
+      document.addEventListener("change", e => {
+        const cb = e.target.closest("input[type='checkbox'][data-check]");
+        if (cb) {
+          const id = cb.dataset.check;
+          const rec = state.checks[id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
+          rec.done = cb.checked;
+          rec.updatedAt = new Date().toLocaleString();
+          state.checks[id] = rec;
+          addActivity(rec.done ? `Checked: ${id}` : `Unchecked: ${id}`, rec.note || "");
+          saveState();
+          renderAllLists();
+          return;
+        }
+
+        const field = e.target.closest("[data-field]");
+        if (field) {
+          const id = field.dataset.id;
+          const key = field.dataset.field;
+          state.checks[id] = state.checks[id] || { done: false, initials: "", date: "", note: "", updatedAt: "" };
+          state.checks[id][key] = field.value;
+          state.checks[id].updatedAt = new Date().toLocaleString();
+          saveState();
+        }
+      });
+
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+
+        const addId = btn.dataset.attAdd;
+        if (addId) {
+          const initials = prompt("Instructor initials (optional):", "DK") || "";
+          const today = new Date().toISOString().slice(0, 10);
+          state.attendance[addId] = state.attendance[addId] || [];
+          state.attendance[addId].push({ date: today, initials: initials.trim() });
+          addActivity(`Attendance +1 (${addId})`, initials.trim());
+          saveState();
+          renderAttendance();
+          return;
+        }
+
+        const popId = btn.dataset.attPop;
+        if (popId && (state.attendance[popId] || []).length) {
+          state.attendance[popId].pop();
+          addActivity(`Attendance undo (${popId})`);
+          saveState();
+          renderAttendance();
+          return;
+        }
+
+        const delKey = btn.dataset.attDel;
+        if (delKey) {
+          const [attId, idxStr] = delKey.split(":");
+          (state.attendance[attId] || []).splice(Number(idxStr), 1);
+          saveState();
+          renderAttendance();
+          return;
+        }
+
+        const kickBox = btn.dataset.kickBox;
+        if (kickBox) {
+          const [kid, iStr] = kickBox.split(":");
+          const i = Number(iStr);
+          state.kickBoxes[kid][i] = !state.kickBoxes[kid][i];
+          addActivity(`Kick box ${i + 1} (${kid})`, state.kickBoxes[kid][i] ? "Done" : "Cleared");
+          saveState();
+          renderKicks();
+          return;
+        }
+
+        const kickReset = btn.dataset.kickReset;
+        if (kickReset) {
+          state.kickBoxes[kickReset] = Array(10).fill(false);
+          addActivity(`Reset kicks (${kickReset})`);
+          saveState();
+          renderKicks();
+        }
+      });
+
+      const backdrop = document.getElementById("drawerBackdrop");
+      document.getElementById("closeDrawerBtn").onclick = () => backdrop.classList.remove("open");
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+      document.getElementById("openNotesDrawerBtn").onclick = () => {
+        document.getElementById("drawerTitle").textContent = "Prep Notes";
+        document.getElementById("drawerBody").innerHTML = `
+          <p class="muted">Confirm with Master Krantz whether the 1-page book report is 1 page total or per book, and due dates for thank-you letters.</p>
+          <textarea id="notesArea" rows="12" placeholder="Write notes here...">${escapeHtml(state.notes)}</textarea>
+          <button class="primary" id="saveNotesBtn" style="margin-top:8px;">Save Notes</button>
+        `;
+        backdrop.classList.add("open");
+        document.getElementById("saveNotesBtn").onclick = () => {
+          state.notes = document.getElementById("notesArea").value;
+          addActivity("Updated prep notes");
+          saveState();
+          backdrop.classList.remove("open");
+        };
+      };
+
+      document.getElementById("openLogDrawerBtn").onclick = () => {
+        document.getElementById("drawerTitle").textContent = "Activity Log";
+        const rows = state.activity.length
+          ? state.activity.map(a => `<div class="session-row"><div><strong>${escapeHtml(a.label)}</strong><div class="muted">${escapeHtml(a.at)}</div></div><span>${escapeHtml(a.detail)}</span></div>`).join("")
+          : `<p class="muted">No activity recorded yet.</p>`;
+        document.getElementById("drawerBody").innerHTML = `<div class="checklist">${rows}</div>`;
+        backdrop.classList.add("open");
+      };
+
+      document.getElementById("exportJsonBtn").onclick = () => {
+        state.lastBackupAt = new Date().toLocaleString();
+        saveState();
+        downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "ee-dan-prep-backup.json");
+      };
+
+      document.getElementById("exportTxtBtn").onclick = () => {
+        const lines = [
+          "Ee Dan Prep Summary — Erin McManus (Cho Dan)",
+          ...ATTENDANCE_TARGETS.map(a => `- ${a.label}: ${(state.attendance[a.id] || []).length} / ${a.target}`),
+          "",
+          "Notes:",
+          state.notes || "(none)"
+        ];
+        downloadBlob(new Blob([lines.join("\n")], { type: "text/plain" }), "ee-dan-prep-summary.txt");
+      };
+
+      document.getElementById("importJsonInput").onchange = async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          state = { ...defaultState(), ...parsed };
+          addActivity("Imported JSON backup");
+          saveState();
+          renderAll();
+        } catch {
+          alert("Invalid JSON file.");
+        }
+        e.target.value = "";
+      };
+
+      document.getElementById("resetAllBtn").onclick = () => {
+        if (!confirm("Reset all Ee Dan prep check-offs, attendance logs, and notes?")) return;
+        state = defaultState();
+        saveState();
+        renderAll();
+      };
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderAllLists() {
+        renderCheckList("milestonesList", MILESTONES);
+        renderCheckList("writtenList", WRITTEN_ITEMS);
+        renderCheckList("oneStepList", ONE_STEP_BOXES);
+        renderCheckList("formsList", FORMS);
+        renderCheckList("kicksList", KICKS);
+        renderCheckList("extrasList", EXTRAS);
+      }
+
+      function renderAll() {
+        initEmblems();
+        renderAllLists();
+        renderAttendance();
+        renderKicks();
+        renderSummary();
+        updateCountdown();
+      }
+
+      try {
+        renderAll();
+        setInterval(updateCountdown, 1000);
+      } catch (err) {
+        showError(err && err.message ? err.message : String(err));
+      }
+    })();
+  </script>
+</body>
+</html>
